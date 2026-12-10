@@ -1,6 +1,6 @@
 # 0003 – ABC-Notation und abcjs für Noten und Wiedergabe
 
-Datum: 2026-12-10 · Status: angenommen (Umsetzung ab Sprint 1)
+Datum: 2026-12-10 · Status: angenommen (umgesetzt in Sprint 1)
 
 ## Kontext
 

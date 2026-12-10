@@ -48,3 +48,11 @@ p {
 a {
   color: var(--accent);
 }
+
+/* abcjs: highlight the note that is currently playing */
+.score svg .abc-playing {
+  fill: var(--accent);
+}
+.score svg {
+  color: #000;
+}

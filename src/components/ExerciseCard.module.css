@@ -1,0 +1,54 @@
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 16px 0 8px;
+}
+.play {
+  min-width: 130px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.play:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.tempo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tempo output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.score {
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.hint {
+  font-size: 0.85em;
+  margin-top: 8px;
+}
+.error {
+  color: #b3261e;
+}

@@ -43,3 +43,9 @@
 .main {
   padding-top: 32px;
 }
+.footer {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8em;
+}

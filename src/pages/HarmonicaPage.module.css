@@ -15,7 +15,7 @@
 .table th,
 .table td {
   border: 1px solid var(--border);
-  padding: 6px 10px;
+  padding: 4px 6px;
   text-align: center;
 }
 .table tbody th {
@@ -33,4 +33,15 @@
 }
 .note {
   font-size: 0.9em;
+}
+.tone {
+  all: unset;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.tone:hover,
+.tone:focus-visible {
+  background: var(--accent-bg);
+  outline: 1px solid var(--accent);
 }
