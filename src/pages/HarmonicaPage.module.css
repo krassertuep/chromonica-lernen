@@ -1,0 +1,36 @@
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+.caption {
+  text-align: left;
+  padding-bottom: 8px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+.table th,
+.table td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: center;
+}
+.table tbody th {
+  text-align: left;
+  white-space: nowrap;
+}
+.slide td {
+  color: var(--text);
+  font-size: 0.9em;
+}
+.highlight {
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-weight: 600;
+}
+.note {
+  font-size: 0.9em;
+}

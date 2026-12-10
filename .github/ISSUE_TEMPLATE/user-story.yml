@@ -1,0 +1,25 @@
+name: User Story
+description: Ein neuer Nutzen aus Sicht der Lernenden
+labels: [story]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      description: Als ... möchte ich ..., damit ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Akzeptanzkriterien
+      description: Woran erkennen wir, dass die Story fertig ist?
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorität
+      options: [Must, Should, Could]
