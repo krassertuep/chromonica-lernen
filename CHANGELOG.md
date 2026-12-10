@@ -3,6 +3,16 @@
 Alle nennenswerten Änderungen. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.2.0] – Sprint 1
+
+### Hinzugefügt
+
+- Seite „Übungen“ mit drei ersten Übungen auf den Kanälen 5 bis 7
+- Noten mit Griffschrift (5 = blasen, -5 = ziehen, < = Schieber) und optional deutschen Notennamen
+- Abspielen mit mitlaufender Markierung, Tempo-Regler und Metronom mit Vorzähler
+- Einzelne Töne anhören: Klick auf eine Note oder auf einen Ton in „Deine Mundharmonika“
+- Mundharmonika-Klänge (FluidR3 GM, CC BY 3.0) liegen auf der eigenen Seite, keine Anfragen an Dritte
+
 ## [0.1.0] – Sprint 0
 
 ### Hinzugefügt

@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { HarmonicaPage } from './pages/HarmonicaPage'
+import { ExercisesPage } from './pages/ExercisesPage'
 import { HomePage } from './pages/HomePage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="mundharmonika" element={<HarmonicaPage />} />
+          <Route path="uebungen" element={<ExercisesPage />} />
           <Route path="lernplan" element={<PlaceholderPage title="Lernplan" sprint="Sprint 2" />} />
           <Route
             path="bibliothek"

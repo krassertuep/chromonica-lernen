@@ -1,4 +1,5 @@
 import { HOLE_COUNT, formatTab, toneAt, type Breath } from '../domain/harmonica'
+import { playTone } from '../services/audio'
 import styles from './HarmonicaPage.module.css'
 
 const holes = Array.from({ length: HOLE_COUNT }, (_, i) => i + 1)
@@ -44,7 +45,14 @@ export function HarmonicaPage() {
                       title={`${tone.internationalName}, ${tone.frequency.toFixed(1)} Hz, Griff ${formatTab(tone)}`}
                       className={hole === 5 ? styles.highlight : undefined}
                     >
-                      {tone.germanName}
+                      <button
+                        type="button"
+                        className={styles.tone}
+                        onClick={() => void playTone(tone.midi)}
+                        aria-label={`${tone.germanName} anhören (Kanal ${hole}, ${row.label})`}
+                      >
+                        {tone.germanName}
+                      </button>
                     </td>
                   )
                 })}
@@ -55,7 +63,8 @@ export function HarmonicaPage() {
       </div>
       <p className={styles.note}>
         Kanal 5 ist hervorgehoben: Hier beginnt der Lernplan mit c'' (blasen) und d'' (ziehen).
-        Fahre mit der Maus über einen Ton, um Frequenz und Griffschrift zu sehen.
+        Klicke auf einen Ton, um ihn zu hören. Fahre mit der Maus darüber, um Frequenz und
+        Griffschrift zu sehen.
       </p>
     </section>
   )
