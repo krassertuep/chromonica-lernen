@@ -40,6 +40,8 @@ nutzt nur die darunter.
 4. Der Product Owner nimmt ab, dann Merge nach `main`. Jeder Merge wird automatisch auf GitHub Pages
    veröffentlicht.
 
+Der ganze Weg mit Schaubild steht in [docs/entwicklungsablauf.md](docs/entwicklungsablauf.md).
+
 Commit-Nachrichten folgen [Conventional Commits](https://www.conventionalcommits.org/)
 (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Code und Commits sind Englisch, die App ist Deutsch.
 
