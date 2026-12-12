@@ -4,7 +4,7 @@ Eine Browser-App, mit der Anfänger die chromatische Mundharmonika (Hohner Chrom
 12 Kanäle) lernen: Lernplan mit Theorie und Übungen, alles zum Anhören, Notenverständnis und eine
 Tonerkennung per Mikrofon. Läuft komplett im Browser, ohne Konto und ohne Server.
 
-Status: **Sprint 0 (Fundament)**. Konzept und Roadmap stehen im Konzeptdokument des Projekts.
+Status: **Sprint 2 (Lernplan)**, Version 0.3.0. Konzept und Roadmap stehen im Konzeptdokument des Projekts.
 
 ## Schnellstart
 
@@ -23,7 +23,10 @@ npm run build    # fertige statische Seite nach dist/ bauen
 src/
   domain/       Fachlogik ohne Oberfläche: Harmonika-Modell, Notenrechnung (gut testbar)
   components/   wiederverwendbare Oberflächen-Bausteine
-  pages/        eine Datei pro Seite (Lernplan, Bibliothek, ...)
+  services/     Anbindung an den Browser: Klang, Noten-Aufbereitung, Speicher
+  hooks/        React-Bausteine, die Dienste an die Oberfläche anschließen
+  content/      Lerninhalte: curriculum.ts (Reihenfolge) und lessons/*.md (eine Datei pro Lektion)
+  pages/        eine Datei pro Seite (Lernplan, Lektion, Bibliothek, ...)
 docs/adr/       Architekturentscheidungen (Architecture Decision Records)
 .github/        CI, Deployment, Dependabot, Vorlagen für Issues und Pull Requests
 ```
