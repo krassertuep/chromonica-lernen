@@ -48,8 +48,11 @@ function loadSample(midi: number): Promise<AudioBuffer> {
   return buffer
 }
 
+/** How long a single clicked tone sounds, in seconds. */
+export const TONE_SECONDS = 1.2
+
 /** Play a single harmonica tone, e.g. when a note is clicked. */
-export async function playTone(midi: number, seconds = 1.2): Promise<void> {
+export async function playTone(midi: number, seconds = TONE_SECONDS): Promise<void> {
   const ctx = audioContext()
   if (ctx.state === 'suspended') await ctx.resume()
   const buffer = await loadSample(midi)

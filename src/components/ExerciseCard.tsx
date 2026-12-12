@@ -1,7 +1,13 @@
 import abcjs, { type TuneObject } from 'abcjs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Exercise } from '../content/exercises'
-import { HARMONICA_PROGRAM, audioContext, playTone, soundFontUrl } from '../services/audio'
+import {
+  HARMONICA_PROGRAM,
+  TONE_SECONDS,
+  audioContext,
+  playTone,
+  soundFontUrl,
+} from '../services/audio'
 import { metronomePattern } from '../services/metronome'
 import { annotateAbc, extractNotes, type AnnotatedNote } from '../services/notation'
 import styles from './ExerciseCard.module.css'
@@ -9,14 +15,19 @@ import styles from './ExerciseCard.module.css'
 /** Only one exercise plays at a time: starting one stops the other. */
 let stopActive: (() => void) | null = null
 
+/** CSS class for the note that is sounding right now (clicked or during playback). */
+const PLAYING_CLASS = 'abc-playing'
+
 export function ExerciseCard({ exercise }: { exercise: Exercise }) {
   const scoreRef = useRef<HTMLDivElement>(null)
   const tuneRef = useRef<TuneObject | null>(null)
   const notesRef = useRef<AnnotatedNote[]>([])
   const stopRef = useRef<(() => void) | null>(null)
+  const clearClickRef = useRef<(() => void) | null>(null)
 
   const [tempo, setTempo] = useState(exercise.tempo)
   const [metronome, setMetronome] = useState(false)
+  const [muted, setMuted] = useState(false)
   const [showTabs, setShowTabs] = useState(true)
   const [showNames, setShowNames] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -33,25 +44,53 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
     const target = scoreRef.current
     if (!target) return
     stopRef.current?.()
+    clearClickRef.current?.()
     notesRef.current = extractNotes(annotated)
     const [tune] = abcjs.renderAbc(target, annotated, {
       add_classes: true,
       responsive: 'resize',
+      // abcjs would paint a clicked note red and keep it that way; we use our own
+      // highlight instead (same colour as during playback, gone when the tone ends).
+      selectionColor: 'currentColor',
       clickListener: (abcElem) => {
         const note = notesRef.current.find((n) => n.endChar === abcElem.endChar)
-        if (note) void playTone(note.midi).catch(() => setError('Ton konnte nicht geladen werden.'))
+        if (!note) return
+        // Highlight once the tone actually starts (the first time it has to load).
+        void playTone(note.midi)
+          .then(() => highlightClicked(abcElem.abselem?.elemset ?? []))
+          .catch(() => setError('Ton konnte nicht geladen werden.'))
       },
     })
     tuneRef.current = tune
   }, [annotated])
 
   // Stop playback when the card disappears (e.g. page change).
-  useEffect(() => () => stopRef.current?.(), [])
+  useEffect(
+    () => () => {
+      stopRef.current?.()
+      clearClickRef.current?.()
+    },
+    [],
+  )
+
+  /** Colour a clicked note for as long as its tone sounds. */
+  function highlightClicked(elements: Element[]) {
+    clearClickRef.current?.()
+    elements.forEach((el) => el.classList.add(PLAYING_CLASS))
+    const clear = () => {
+      clearTimeout(timer)
+      elements.forEach((el) => el.classList.remove(PLAYING_CLASS))
+      if (clearClickRef.current === clear) clearClickRef.current = null
+    }
+    const timer = setTimeout(clear, TONE_SECONDS * 1000)
+    clearClickRef.current = clear
+  }
 
   async function play() {
     const tune = tuneRef.current
     if (!tune) return
     stopActive?.()
+    clearClickRef.current?.()
     setError(null)
     setLoading(true)
     try {
@@ -68,6 +107,8 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           soundFontUrl,
           program: HARMONICA_PROGRAM,
           qpm: tempo,
+          // "Ton stumm": the melody is silent, only the metronome sounds.
+          voicesOff: muted,
           ...(metronome ? { drum: metronomePattern(beatsPerBar), drumBars: 1, drumIntro: 1 } : {}),
         },
       })
@@ -75,7 +116,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
 
       const highlighted: Element[] = []
       const clearHighlight = () => {
-        highlighted.forEach((el) => el.classList.remove('abc-playing'))
+        highlighted.forEach((el) => el.classList.remove(PLAYING_CLASS))
         highlighted.length = 0
       }
       let done = false
@@ -102,7 +143,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
           }
           ev.elements?.forEach((group) =>
             group.forEach((el) => {
-              el.classList.add('abc-playing')
+              el.classList.add(PLAYING_CLASS)
               highlighted.push(el)
             }),
           )
@@ -157,6 +198,19 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
             onChange={(e) => setMetronome(e.target.checked)}
           />{' '}
           Metronom
+        </label>
+        <label title="Nur Metronom und mitlaufende Markierung, ohne Melodie">
+          <input
+            type="checkbox"
+            checked={muted}
+            disabled={playing}
+            onChange={(e) => {
+              setMuted(e.target.checked)
+              // Without melody you need the beat, so switch the metronome on.
+              if (e.target.checked) setMetronome(true)
+            }}
+          />{' '}
+          Ton stumm
         </label>
         <label>
           <input

@@ -3,6 +3,17 @@
 Alle nennenswerten Änderungen. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 Versionen nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+
+- Option „Ton stumm“: Nur das Metronom ist zu hören, die Markierung zeigt weiter, wo du gerade bist
+
+### Geändert
+
+- Angeklickte Noten werden nur so lange markiert, wie der Ton klingt
+- Angeklickte Noten haben dieselbe orange Markierung wie beim Abspielen (statt Rot)
+
 ## [0.2.0] – Sprint 1
 
 ### Hinzugefügt
