@@ -1,0 +1,68 @@
+.figure {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+}
+.number {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--text);
+}
+.body {
+  fill: #9aa0a6;
+}
+.mouthpiece {
+  fill: #d7dadd;
+}
+.hole {
+  fill: #3c4043;
+}
+.holeActive {
+  fill: var(--accent);
+}
+.slide {
+  fill: #c4c7ca;
+  stroke: #80868b;
+}
+.caption {
+  font-size: 0.85em;
+  margin: 8px 0;
+}
+.table {
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  text-align: center;
+}
+.table tbody th {
+  text-align: left;
+}
+.tone {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-h);
+  font-weight: 600;
+}
+.tone small {
+  font-weight: 400;
+  color: var(--text);
+}
+.tone:hover,
+.tone:focus-visible {
+  background: var(--accent-bg);
+  outline: 1px solid var(--accent);
+}

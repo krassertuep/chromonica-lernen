@@ -1,6 +1,6 @@
 import abcjs, { type TuneObject } from 'abcjs'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Exercise } from '../content/exercises'
+import type { Exercise } from '../content/exercise'
 import {
   HARMONICA_PROGRAM,
   TONE_SECONDS,
@@ -166,7 +166,7 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
 
   return (
     <article className={styles.card}>
-      <h2>{exercise.title}</h2>
+      <h3>{exercise.title}</h3>
       <p>{exercise.description}</p>
       <div className={styles.controls}>
         <button
