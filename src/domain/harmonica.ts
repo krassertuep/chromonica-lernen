@@ -82,3 +82,13 @@ export function positionsFor(midi: number): Position[] {
 export function formatTab({ hole, breath, slide }: Position): string {
   return `${breath === 'draw' ? '-' : ''}${hole}${slide ? '<' : ''}`
 }
+
+/** Parse "5" or "5-7" into a hole range; falls back to hole 5. */
+export function parseHoleRange(text: string): { from: number; to: number } {
+  const match = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(text)
+  if (!match) return { from: 5, to: 5 }
+  const clamp = (n: number) => Math.min(HOLE_COUNT, Math.max(1, n))
+  const a = clamp(Number(match[1]))
+  const b = clamp(Number(match[2] ?? match[1]))
+  return { from: Math.min(a, b), to: Math.max(a, b) }
+}

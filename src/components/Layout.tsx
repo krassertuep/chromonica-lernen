@@ -4,7 +4,6 @@ import styles from './Layout.module.css'
 const links = [
   { to: '/', label: 'Start' },
   { to: '/lernplan', label: 'Lernplan' },
-  { to: '/uebungen', label: 'Übungen' },
   { to: '/bibliothek', label: 'Bibliothek' },
   { to: '/stimmgeraet', label: 'Stimmgerät' },
   { to: '/mundharmonika', label: 'Deine Mundharmonika' },

@@ -1,0 +1,103 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin: 24px 0 8px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+}
+.summary > div {
+  flex: 1 1 260px;
+}
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--border);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.count {
+  margin: 6px 0 0;
+  font-size: 0.9em;
+}
+.continue {
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.module {
+  margin-top: 32px;
+}
+.module h2 {
+  margin-bottom: 4px;
+}
+.lessons {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lessons li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+.lessons li + li {
+  border-top: 1px solid var(--border);
+}
+.icon {
+  width: 1.6em;
+  text-align: center;
+  font-weight: 700;
+}
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  font-weight: 600;
+  color: var(--text-h);
+}
+a.title {
+  color: var(--accent);
+}
+.goal {
+  font-size: 0.88em;
+}
+.status {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+.done .icon {
+  color: #2e7d32;
+}
+.current {
+  background: var(--accent-bg);
+}
+.current .icon,
+.current .status {
+  color: var(--accent);
+  font-weight: 600;
+}
+.locked {
+  opacity: 0.55;
+}
+.reset {
+  margin-top: 40px;
+}
+.privacy {
+  font-size: 0.85em;
+}

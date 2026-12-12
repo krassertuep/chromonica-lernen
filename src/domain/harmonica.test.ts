@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allTones, formatTab, midiAt, positionsFor, toneAt } from './harmonica'
+import { allTones, formatTab, midiAt, positionsFor, parseHoleRange, toneAt } from './harmonica'
 
 describe('Chromonica 270 layout', () => {
   it('starts at middle C on hole 1 blow', () => {
@@ -61,5 +61,18 @@ describe('formatTab', () => {
   it('marks draw notes with a minus and the slide with <', () => {
     expect(formatTab({ hole: 5, breath: 'blow', slide: false })).toBe('5')
     expect(formatTab({ hole: 5, breath: 'draw', slide: true })).toBe('-5<')
+  })
+})
+
+describe('parseHoleRange', () => {
+  it('reads single holes and ranges', () => {
+    expect(parseHoleRange('5')).toEqual({ from: 5, to: 5 })
+    expect(parseHoleRange(' 5-7 \n')).toEqual({ from: 5, to: 7 })
+    expect(parseHoleRange('8-5')).toEqual({ from: 5, to: 8 })
+  })
+
+  it('clamps to the instrument and falls back to hole 5', () => {
+    expect(parseHoleRange('0-20')).toEqual({ from: 1, to: 12 })
+    expect(parseHoleRange('Kanal fünf')).toEqual({ from: 5, to: 5 })
   })
 })

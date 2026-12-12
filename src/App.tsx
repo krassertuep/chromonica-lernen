@@ -1,8 +1,9 @@
-import { HashRouter, Route, Routes } from 'react-router'
+import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { HarmonicaPage } from './pages/HarmonicaPage'
-import { ExercisesPage } from './pages/ExercisesPage'
 import { HomePage } from './pages/HomePage'
+import { LessonPage } from './pages/LessonPage'
+import { LessonPlanPage } from './pages/LessonPlanPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 
 /**
@@ -16,8 +17,10 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="mundharmonika" element={<HarmonicaPage />} />
-          <Route path="uebungen" element={<ExercisesPage />} />
-          <Route path="lernplan" element={<PlaceholderPage title="Lernplan" sprint="Sprint 2" />} />
+          <Route path="lernplan" element={<LessonPlanPage />} />
+          <Route path="lektion/:id" element={<LessonPage />} />
+          {/* The exercises moved into the lessons (sprint 2); keep old links working. */}
+          <Route path="uebungen" element={<Navigate to="/lernplan" replace />} />
           <Route
             path="bibliothek"
             element={<PlaceholderPage title="Bibliothek" sprint="Sprint 4" />}
